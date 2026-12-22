@@ -178,7 +178,7 @@ teams = client.stats.team_summary(
   - `sort_expr` (list[dict], optional): Sorting criteria. Defaults to points DESC, wins DESC, teamId ASC
   - `start` (int, default 0): Pagination offset
   - `limit` (int, default 50): Maximum results to return
-  - `fact_cayenne_exp` (str, default "gamesPlayed>1"): Apache Cayenne filter expression
+  - `fact_cayenne_exp` (str, default "gamesPlayed>=2"): Apache Cayenne filter expression
   - `default_cayenne_exp` (str, optional): Overrides the auto-generated Cayenne expression if provided
 - **Returns**: list of dicts, one per team
   - `teamFullName` (str): Full team name
