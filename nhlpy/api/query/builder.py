@@ -90,6 +90,7 @@ class QueryBuilder:
             output_filters.append(f.to_query())
         else:
             if len(output_filters) > 0:
-                result_query = " and ".join(output_filters)
+                # NHL Stats expects filter clauses in lexical order.
+                result_query = " and ".join(sorted(output_filters))
 
         return QueryContext(query=result_query, filters=filters, errors=errors)

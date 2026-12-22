@@ -167,7 +167,7 @@ class Stats:
         sort_expr: List[dict] = None,
         start: int = 0,
         limit: int = 50,
-        fact_cayenne_exp: str = "gamesPlayed>1",
+        fact_cayenne_exp: str = "gamesPlayed>=2",
         default_cayenne_exp: str = None,
     ) -> List[dict]:
         """Retrieves team summary statistics across one or more seasons.
@@ -193,7 +193,7 @@ class Stats:
             start (int, optional): Starting index for pagination. Defaults to 0
             limit (int, optional): Maximum number of results to return. Defaults to 50
             fact_cayenne_exp (str, optional): Apache Cayenne filter expression.
-                Defaults to 'gamesPlayed>=1'
+                Defaults to 'gamesPlayed>=2'
             default_cayenne_exp (str, optional): Additional Apache Cayenne filter.
                 Example: "gameTypeId=2 and seasonId<=20232024 and seasonId>=20232024"
                 If provided, overrides the automatically generated expression.
@@ -261,7 +261,7 @@ class Stats:
                 {"property": "wins", "direction": "DESC"},
                 {"property": "teamId", "direction": "ASC"},
             ]
-        q_params["sort"] = json.dumps(sort_expr)
+        q_params["sort"] = json.dumps(sort_expr, separators=(",", ":"))
 
         if not default_cayenne_exp:
             default_cayenne_exp = f"gameTypeId={game_type_id} and seasonId<={end_season} and seasonId>={start_season}"
@@ -378,7 +378,7 @@ class Stats:
                 {"property": "gamesPlayed", "direction": "ASC"},
                 {"property": "playerId", "direction": "ASC"},
             ]
-        q_params["sort"] = json.dumps(sort_expr)
+        q_params["sort"] = json.dumps(sort_expr, separators=(",", ":"))
 
         if not default_cayenne_exp:
             default_cayenne_exp = f"gameTypeId={game_type_id} and seasonId<={end_season} and seasonId>={start_season}"
@@ -499,7 +499,7 @@ class Stats:
         if not sort_expr:
             sort_expr = SortingOptions.get_default_sorting_for_report(report_type)
 
-        q_params["sort"] = json.dumps(sort_expr)
+        q_params["sort"] = json.dumps(sort_expr, separators=(",", ":"))
         q_params["cayenneExp"] = query_context.query_str
         return self.client.get(
             endpoint=Endpoint.API_STATS, resource=f"en/skater/{report_type}", query_params=q_params
@@ -602,7 +602,7 @@ class Stats:
         if not sort_expr:
             sort_expr = _goalie_stats_sorts(report=stats_type)
 
-        q_params["sort"] = json.dumps(sort_expr)
+        q_params["sort"] = json.dumps(sort_expr, separators=(",", ":"))
 
         if not default_cayenne_exp:
             default_cayenne_exp = f"gameTypeId={game_type_id} and seasonId<={end_season} and seasonId>={start_season}"

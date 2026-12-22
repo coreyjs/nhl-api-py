@@ -25,15 +25,15 @@ def test_team_summary_single_year(h_m, nhl_client):
         "isGame": False,
         "limit": 50,
         "start": 0,
-        "factCayenneExp": "gamesPlayed>1",
-        "sort": '[{"property": "points", "direction": "DESC"}, {"property": "wins", "direction": "DESC"}, '
-        '{"property": "teamId", "direction": "ASC"}]',
+        "factCayenneExp": "gamesPlayed>=2",
+        "sort": '[{"property":"points","direction":"DESC"},{"property":"wins","direction":"DESC"},'
+        '{"property":"teamId","direction":"ASC"}]',
         "cayenneExp": "gameTypeId=2 and seasonId<=20232024 and seasonId>=20232024",
     }
 
 
 @mock.patch("httpx.Client.get")
-def team_test_summary_year_range(h_m, nhl_client):
+def test_team_summary_year_range(h_m, nhl_client):
     nhl_client.stats.team_summary(start_season="20202021", end_season="20232024")
     h_m.assert_called_once()
     assert h_m.call_args[1]["url"] == "https://api.nhle.com/stats/rest/en/team/summary"
@@ -42,16 +42,15 @@ def team_test_summary_year_range(h_m, nhl_client):
         "isGame": False,
         "limit": 50,
         "start": 0,
-        "factCayenneExp": "gamesPlayed>1",
-        "sort": "%5B%7B%22property%22%3A%20%22points%22%2C%20%22direction%22%3A%20%22DESC%22%7D%2C%20%7B%22"
-        "property%22%3A%20%22wins%22%2C%20%22direction%22%3A%20%22DESC%22%7D%2C%20%7B%22property%22"
-        "%3A%20%22teamId%22%2C%20%22direction%22%3A%20%22ASC%22%7D%5D",
+        "factCayenneExp": "gamesPlayed>=2",
+        "sort": '[{"property":"points","direction":"DESC"},{"property":"wins","direction":"DESC"},'
+        '{"property":"teamId","direction":"ASC"}]',
         "cayenneExp": "gameTypeId=2 and seasonId<=20232024 and seasonId>=20202021",
     }
 
 
 @mock.patch("httpx.Client.get")
-def team_test_summary_year_range_playoffs(h_m, nhl_client):
+def test_team_summary_year_range_playoffs(h_m, nhl_client):
     nhl_client.stats.team_summary(start_season="20182019", end_season="20222023", game_type_id=3)
     h_m.assert_called_once()
     assert h_m.call_args[1]["url"] == "https://api.nhle.com/stats/rest/en/team/summary"
@@ -60,10 +59,9 @@ def team_test_summary_year_range_playoffs(h_m, nhl_client):
         "isGame": False,
         "limit": 50,
         "start": 0,
-        "factCayenneExp": "gamesPlayed>1",
-        "sort": "%5B%7B%22property%22%3A%20%22points%22%2C%20%22direction%22%3A%20%22DESC%22%7D%2C%20%7"
-        "B%22property%22%3A%20%22wins%22%2C%20%22direction%22%3A%20%22DESC%22%7D%2C%20%7B%22pro"
-        "perty%22%3A%20%22teamId%22%2C%20%22direction%22%3A%20%22ASC%22%7D%5D",
+        "factCayenneExp": "gamesPlayed>=2",
+        "sort": '[{"property":"points","direction":"DESC"},{"property":"wins","direction":"DESC"},'
+        '{"property":"teamId","direction":"ASC"}]',
         "cayenneExp": "gameTypeId=3 and seasonId<=20222023 and seasonId>=20182019",
     }
 
@@ -79,9 +77,8 @@ def test_skater_stats_summary(h_m, nhl_client):
         "limit": 25,
         "start": 0,
         "factCayenneExp": "gamesPlayed>=1",
-        "sort": '[{"property": "points", "direction": "DESC"}, {"property": '
-        '"gamesPlayed", "direction": "ASC"}, {"property": "playerId", '
-        '"direction": "ASC"}]',
+        "sort": '[{"property":"points","direction":"DESC"},{"property":"gamesPlayed","direction":"ASC"},'
+        '{"property":"playerId","direction":"ASC"}]',
         "cayenneExp": "gameTypeId=2 and seasonId<=20232024 and seasonId>=20232024",
     }
 
@@ -97,9 +94,8 @@ def test_skater_stats_summary_franchise(h_m, nhl_client):
         "limit": 25,
         "start": 0,
         "factCayenneExp": "gamesPlayed>=1",
-        "sort": '[{"property": "points", "direction": "DESC"}, {"property": '
-        '"gamesPlayed", "direction": "ASC"}, {"property": "playerId", '
-        '"direction": "ASC"}]',
+        "sort": '[{"property":"points","direction":"DESC"},{"property":"gamesPlayed","direction":"ASC"},'
+        '{"property":"playerId","direction":"ASC"}]',
         "cayenneExp": "franchiseId=19 and gameTypeId=2 and seasonId<=20232024 and seasonId>=20232024",
     }
 
