@@ -1,6 +1,7 @@
 from nhlpy.api.query.builder import QueryBuilder, QueryContext
 from nhlpy.api.query.filters.decision import DecisionQuery
 from nhlpy.api.query.filters.draft import DraftQuery
+from nhlpy.api.query.filters.franchise import FranchiseQuery
 from nhlpy.api.query.filters.game_type import GameTypeQuery
 from nhlpy.api.query.filters.position import PositionQuery, PositionTypes
 from nhlpy.api.query.filters.season import SeasonQuery
@@ -27,6 +28,14 @@ def test_qb_draft_year():
 
     assert context.query_str == "draftRound=2 and draftYear=2020"
     assert len(context.filters) == 1
+
+
+def test_season_and_franchise_default_to_regular_season():
+    filters = [SeasonQuery("20232024", "20232024"), FranchiseQuery("10")]
+    context = QueryBuilder().build(filters)
+
+    assert context.query_str == "franchiseId=10 and gameTypeId=2 and seasonId<=20232024 and seasonId>=20232024"
+    assert len(filters) == 2
 
 
 def test_qb_multi_filter():

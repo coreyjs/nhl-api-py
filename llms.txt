@@ -113,11 +113,11 @@ from nhlpy.api.query.filters.game_type import GameTypeQuery
 client = NHLClient()
 filters = [
     SeasonQuery(season_start="20242025", season_end="20242025"),
-    GameTypeQuery(game_type="2"),
+    GameTypeQuery(game_type="2"),  # Optional with SeasonQuery. Use "3" for playoffs.
 ]
-query = QueryBuilder.build(filters=filters)
+query = QueryBuilder().build(filters=filters)
 stats = client.stats.skater_stats_with_query_context(query_context=query, report_type="summary")
-for player in stats[:5]:
+for player in stats["data"][:5]:
     print(f"{player['skaterFullName']}: {player['points']}pts")
 ```
 
