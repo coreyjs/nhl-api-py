@@ -21,12 +21,12 @@ class PositionQuery(QueryBase):
         # All forwards require an OR clause
         if self.position == PositionTypes.ALL_FORWARDS:
             return (
-                f"({self._position_q}='{PositionTypes.LEFT_WING.value}' "
-                f"or {self._position_q}='{PositionTypes.RIGHT_WING.value}' "
-                f"or {self._position_q}='{PositionTypes.CENTER.value}')"
+                f'({self._position_q}="{PositionTypes.LEFT_WING.value}" '
+                f'or {self._position_q}="{PositionTypes.RIGHT_WING.value}" '
+                f'or {self._position_q}="{PositionTypes.CENTER.value}")'
             )
 
-        return f"{self._position_q}='{self.position.value}'"
+        return f'{self._position_q}="{self.position.value}"'
 
     def validate(self) -> Union[bool, None]:
         return True

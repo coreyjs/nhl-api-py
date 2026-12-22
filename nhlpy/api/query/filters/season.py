@@ -13,10 +13,10 @@ class SeasonQuery(QueryBase):
         self._season_end_q_exp = "<="
 
     def to_query(self) -> str:
-        query = f"{self._season_start_q} {self._season_start_q_exp} {self.season_start}"
-        query += " and "
-        query += f"{self._season_end_q} {self._season_end_q_exp} {self.season_end}"
-        return query
+        return (
+            f"{self._season_end_q}{self._season_end_q_exp}{self.season_end} and "
+            f"{self._season_start_q}{self._season_start_q_exp}{self.season_start}"
+        )
 
     def validate(self) -> Union[bool, None]:
         return True

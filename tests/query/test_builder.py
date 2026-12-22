@@ -25,7 +25,7 @@ def test_qb_draft_year():
     filters = [DraftQuery(year="2020", draft_round="2")]
     context: QueryContext = qb.build(filters=filters)
 
-    assert context.query_str == "draftYear=2020 and draftRound=2"
+    assert context.query_str == "draftRound=2 and draftYear=2020"
     assert len(context.filters) == 1
 
 
@@ -40,7 +40,7 @@ def test_qb_multi_filter():
 
     assert (
         context.query_str
-        == "gameTypeId=2 and draftYear=2020 and draftRound=2 and seasonId >= 20202021 and seasonId <= 20232024"
+        == "draftRound=2 and draftYear=2020 and gameTypeId=2 and seasonId<=20232024 and seasonId>=20202021"
     )
 
 
@@ -53,7 +53,7 @@ def test_position_draft_query():
     ]
     context: QueryContext = qb.build(filters=filters)
 
-    assert context.query_str == "gameTypeId=2 and draftYear=2020 and draftRound=1 and positionCode='C'"
+    assert context.query_str == 'draftRound=1 and draftYear=2020 and gameTypeId=2 and positionCode="C"'
     assert len(context.filters) == 3
 
 
@@ -67,9 +67,8 @@ def test_all_forwards_playoffs_season_query():
     context: QueryContext = qb.build(filters=filters)
 
     assert (
-        context.query_str
-        == "gameTypeId=3 and seasonId >= 20222023 and seasonId <= 20222023 and (positionCode='L' or positionCode='R' "
-        "or positionCode='C')"
+        context.query_str == '(positionCode="L" or positionCode="R" or positionCode="C") and gameTypeId=3 '
+        "and seasonId<=20222023 and seasonId>=20222023"
     )
     assert len(context.filters) == 3
 
@@ -87,7 +86,6 @@ def test_query_with_invalid_filter_mixed_in():
     assert context.is_valid() is False
 
     assert (
-        context.query_str
-        == "gameTypeId=3 and seasonId >= 20222023 and seasonId <= 20222023 and (positionCode='L' or positionCode='R' "
-        "or positionCode='C')"
+        context.query_str == '(positionCode="L" or positionCode="R" or positionCode="C") and gameTypeId=3 '
+        "and seasonId<=20222023 and seasonId>=20222023"
     )

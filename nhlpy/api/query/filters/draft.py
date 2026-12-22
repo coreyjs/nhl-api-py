@@ -19,8 +19,7 @@ class DraftQuery(QueryBase):
     def to_query(self) -> str:
         query = f"{self._year_q}={self.year}"
         if self.round:
-            query += " and "
-            query += f"{self._round_q}={self.round}"
+            return f"{self._round_q}={self.round} and {query}"
         return query
 
     def validate(self) -> Union[bool, None]:
