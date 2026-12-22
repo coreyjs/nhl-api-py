@@ -1127,6 +1127,20 @@ poetry run black .
 ```
 
 
+### Live API Tests
+
+Run the live checks from the repository root to verify endpoints against the NHL APIs.
+These checks require internet access and run separately from the offline `poetry run pytest` suite.
+
+```bash
+poetry run python -m scripts.live_tests             # All sections
+poetry run python -m scripts.live_tests -k stats    # Stats and query filters
+poetry run python -m scripts.live_tests -k records  # Records only
+```
+
+The runner spaces requests at least 0.5 seconds apart, pauses two seconds between sections,
+and stops if the NHL returns HTTP 429 (Too Many Requests).
+
 ### pypi test net
 ```
 poetry build

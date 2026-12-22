@@ -347,7 +347,7 @@ from nhlpy.api.query.filters.franchise import FranchiseQuery
 from nhlpy.api.query.filters.nationality import NationalityQuery
 ```
 
-- **GameTypeQuery(game_type: str)**: Filter by game type ("1"=Preseason, "2"=Regular season, "3"=Playoffs)
+- **GameTypeQuery(game_type: str)**: Filter by game type ("1"=Preseason, "2"=Regular season, "3"=Playoffs). With `SeasonQuery`, omitting `GameTypeQuery` defaults to regular season.
 - **SeasonQuery(season_start: str, season_end: str)**: Filter by season range (e.g., "20202021", "20242025")
 - **PositionQuery(position: PositionTypes)**: Filter by position
   - `PositionTypes.ALL_FORWARDS` ("F") -- All forward positions

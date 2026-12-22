@@ -65,10 +65,9 @@ class QueryBuilder:
         Notes:
             - Skips filters that aren't instances of QueryBase
             - Collects validation errors but continues processing remaining filters
-            - Combines valid filters with 'and' operator
+            - Defaults season queries to regular season unless a game type is supplied
             - Returns empty query string if no valid filters are found
         """
-        result_query: str = ""
         output_filters: List[str] = []
         errors: List[str] = []
         for f in filters:
@@ -88,9 +87,12 @@ class QueryBuilder:
                 continue
 
             output_filters.append(f.to_query())
-        else:
-            if len(output_filters) > 0:
-                # NHL Stats expects filter clauses in lexical order.
-                result_query = " and ".join(sorted(output_filters))
+
+        has_season = any(clause.startswith("seasonId") for clause in output_filters)
+        if has_season and not any(clause.startswith("gameTypeId") for clause in output_filters):
+            output_filters.append("gameTypeId=2")
+
+        # NHL Stats expects filter clauses in lexical order.
+        result_query = " and ".join(sorted(output_filters))
 
         return QueryContext(query=result_query, filters=filters, errors=errors)
