@@ -336,7 +336,7 @@ lottery = client.records.draft_lottery_odds(draft_year=2024)[0]
 
 ## Endpoint Catalog
 
-Every records endpoint, grouped by prefix, generated from the API's [WADL](https://records.nhl.com/site/api/application.wadl). Pass any of these to `query()`. Replace `{param}` path segments with a value (e.g. `playoff-series/bySeason/20232024`). Some endpoints are website internals and may not be useful.
+Every records endpoint, grouped by prefix, generated from the API's [WADL](https://records.nhl.com/site/api/application.wadl). Pass any of these to `query()`. Replace `{param}` path segments with a value. Some endpoints are website internals and may not be useful.
 
 ### Team (82)
 
@@ -685,7 +685,7 @@ Every records endpoint, grouped by prefix, generated from the API's [WADL](https
 - `draft/year`
 - `draft/{id}`
 
-### Playoff (13)
+### Playoff (9)
 
 - `playoff-captains`
 - `playoff-franchise-game-by-game-records`
@@ -693,13 +693,26 @@ Every records endpoint, grouped by prefix, generated from the API's [WADL](https
 - `playoff-game-overtime-scoring`
 - `playoff-goalie-series-stats`
 - `playoff-round-robin-game`
-- `playoff-series`
-- `playoff-series/byFinal`
-- `playoff-series/bySeason/{seasonId}`
-- `playoff-series/bySeries/{seriesLetter}`
 - `playoff-skater-series-stats`
 - `playoff-team-series-stats`
 - `playoff-team-series-stats-both-teams`
+
+#### Removed upstream
+
+The NHL Records API removed `playoff-series`, `playoff-series/byFinal`, `playoff-series/bySeason/{seasonId}`, and `playoff-series/bySeries/{seriesLetter}`.
+
+For series results, pass the season's ending year to `playoff_bracket()`. For individual games, filter the Records endpoint by the full season ID.
+
+```python
+# All 15 series in the 2023-24 playoffs
+series = client.schedule.playoff_bracket(year="2024")["series"]
+
+# All 88 games in those series
+games = client.records.query(
+    "yearly-playoff-series-details",
+    cayenne_exp="season=20232024",
+)["data"]
+```
 
 ### All-Star (11)
 
